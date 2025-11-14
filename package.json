@@ -1,0 +1,59 @@
+{
+  "name": "crazy-o-store",
+  "version": "1.1.0",
+  "description": "E-commerce phone catalog single-page application",
+  "main": "app/web-server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node app/web-server.js",
+    "dev": "node app/web-server.js",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "echo 'Unit tests will be configured with modern test runner'",
+    "test:e2e": "echo 'E2E tests will be configured with modern test runner'",
+    "lint": "eslint app/js/**/*.js",
+    "lint:fix": "eslint app/js/**/*.js --fix",
+    "format": "prettier --write \"app/**/*.{js,html,css}\"",
+    "format:check": "prettier --check \"app/**/*.{js,html,css}\"",
+    "security:audit": "npm audit --production",
+    "security:fix": "npm audit fix",
+    "prepare": "node -e \"try { require('husky').install() } catch (e) {}\""
+  },
+  "keywords": [
+    "e-commerce",
+    "spa",
+    "phone-catalog",
+    "angularjs"
+  ],
+  "author": "Djidja8",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srdjan/Crazy-O-Store.git"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "dependencies": {
+    "dompurify": "^3.0.6",
+    "helmet": "^7.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "husky": "^9.0.0",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.5"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{html,css,json,md}": [
+      "prettier --write"
+    ]
+  }
+}
