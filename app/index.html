@@ -1,55 +1,52 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:ng="http://angularjs.org/">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-   <meta charset="utf-8">
-  <title>Crazy O Store</title>
-  <meta name="description" content="">
-  <meta name="author" content="Djidja8">
-    <!-- Le HTML5 shim, for IE6-8 support of HTML elements -->
-    <!--[if lt IE 9]>
-      <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-    <![endif]-->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>Crazy O Store - Phone Catalog</title>
+	<meta name="description" content="Browse our extensive phone catalog with detailed specifications and images">
+	<meta name="author" content="Djidja8">
 
-    <!-- Le styles -->
-    <link href="./css/bootstrap.css" rel="stylesheet">
-    <link href="./css/docs.css" rel="stylesheet">
-		<style type="text/css">
-      body {
-        padding-top: 60px;
-      }
-		</style>
- </head>
+	<!-- Styles -->
+	<link href="./css/bootstrap.css" rel="stylesheet">
+	<link href="./css/docs.css" rel="stylesheet">
+	<style type="text/css">
+		body {
+			padding-top: 60px;
+		}
+	</style>
+</head>
 
 <body ng:controller="PhoneCatCtrl">
-  <div class="topbar">
+  <header role="banner" class="topbar">
     <div class="fill">
       <div class="container">
-        <p class="brand">Crazy O Store</p>
-        <ul class="nav">
-          <li class="active"><a href="#/home">Home</a></li>
-          <li><a href="#/phones">Phones</a></li>
-          <li><a href="#/admin">Admin</a></li>
-          <li><a href="#/about">About</a></li>
-        </ul>
-        <!--form class="pull-left" action="">
-          <input type="text" name="query" placeholder="Search">
-        </form-->
+        <h1 class="brand">Crazy O Store</h1>
+        <nav role="navigation" aria-label="Main navigation">
+          <ul class="nav">
+            <li class="active"><a href="#/home" aria-current="page">Home</a></li>
+            <li><a href="#/phones">Phones</a></li>
+            <li><a href="#/admin">Admin</a></li>
+            <li><a href="#/about">About</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
-  </div>
+  </header>
  
-  <div class="container">
+  <main role="main" class="container">
 		<ng:view></ng:view>
-	
-		<footer>
-			<p>&copy; Timok 2011</p>
-		</footer>
-	</div>
+	</main>
+
+	<footer role="contentinfo" class="container">
+		<p>&copy; Crazy O Store 2011-2025</p>
+	</footer>
 
 	<script src="lib/angular/angular.js" ng:autobind></script>
-  <script src="js/services.js"></script>
-  <script src="js/controllers.js"></script>
-  <script src="js/filters.js"></script>
-  <script src="js/widgets.js"></script>
-</body></html>
+	<script src="js/services.js"></script>
+	<script src="js/controllers.js"></script>
+	<script src="js/filters.js"></script>
+	<script src="js/widgets.js"></script>
+</body>
+</html>

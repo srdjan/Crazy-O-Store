@@ -1,0 +1,57 @@
+{
+  "env": {
+    "browser": true,
+    "node": true,
+    "es6": true
+  },
+  "extends": [
+    "eslint:recommended",
+    "prettier"
+  ],
+  "parserOptions": {
+    "ecmaVersion": 2020,
+    "sourceType": "script"
+  },
+  "globals": {
+    "angular": "readonly"
+  },
+  "rules": {
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-unused-vars": ["warn", { "args": "none" }],
+    "no-undef": "error",
+    "no-var": "warn",
+    "prefer-const": "warn",
+    "eqeqeq": ["error", "always"],
+    "curly": ["error", "all"],
+    "brace-style": ["error", "1tbs"],
+    "quotes": ["warn", "single", { "avoidEscape": true }],
+    "semi": ["error", "always"],
+    "no-trailing-spaces": "warn",
+    "eol-last": ["warn", "always"],
+    "indent": ["warn", 2, { "SwitchCase": 1 }],
+    "max-len": ["warn", { "code": 120, "ignoreUrls": true }],
+    "no-multiple-empty-lines": ["warn", { "max": 2, "maxEOF": 1 }],
+    "object-curly-spacing": ["warn", "always"],
+    "array-bracket-spacing": ["warn", "never"],
+    "comma-dangle": ["warn", "never"],
+    "no-eval": "error",
+    "no-implied-eval": "error",
+    "no-new-func": "error",
+    "no-script-url": "error",
+    "no-with": "error",
+    "strict": ["error", "function"]
+  },
+  "overrides": [
+    {
+      "files": ["app/js/**/*.js"],
+      "rules": {
+        "no-unused-vars": ["warn", {
+          "vars": "all",
+          "args": "none",
+          "varsIgnorePattern": "^(PhoneCatCtrl|HomeCtrl|PhoneListCtrl|PhoneDetailCtrl)$"
+        }]
+      }
+    }
+  ]
+}

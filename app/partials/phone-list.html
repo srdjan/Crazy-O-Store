@@ -1,20 +1,57 @@
-<ul class="controls">
-  <li>
-    Search: <input type="text" name="query"/>
-  </li>
-  <li>
-    Sort by:
-    <select name="orderProp">
-      <option value="name">Alphabetical</option>
-      <option value="age">Newest</option>
-    </select>
-  </li>
-</ul>
+<div class="phone-list-container">
+  <!-- Search and Sort Controls -->
+  <div class="controls" role="search">
+    <div class="control-group">
+      <label for="phone-search">Search:</label>
+      <input
+        type="search"
+        id="phone-search"
+        name="query"
+        placeholder="Search phones..."
+        aria-label="Search phones by name"
+        ng:change="sanitizeQuery()"
+      />
+    </div>
+    <div class="control-group">
+      <label for="sort-order">Sort by:</label>
+      <select id="sort-order" name="orderProp" aria-label="Sort phones">
+        <option value="name">Alphabetical</option>
+        <option value="age">Newest</option>
+      </select>
+    </div>
+  </div>
 
-<ul class="phones">
-  <li ng:repeat="phone in phones.$filter(query).$orderBy(orderProp)">
-    <a href="#/phones/{{phone.id}}">{{phone.name}}</a>
-    <a href="#/phones/{{phone.id}}" class="thumb"><img ng:src="{{phone.imageUrl}}"></a>
-    <p>{{phone.snippet}}</p>
-  </li>
-</ul>
+  <!-- Loading State -->
+  <div ng:show="isLoading" class="loading-state" role="status" aria-live="polite">
+    <p>Loading phones...</p>
+  </div>
+
+  <!-- Error State -->
+  <div ng:show="error" class="error-state" role="alert" aria-live="assertive">
+    <p><strong>Error:</strong> {{error}}</p>
+    <button onclick="location.reload()">Retry</button>
+  </div>
+
+  <!-- Phone List -->
+  <ul ng:show="!isLoading && !error" class="phones" role="list">
+    <li ng:repeat="phone in phones.$filter(query).$orderBy(orderProp)" role="listitem">
+      <article class="phone-item">
+        <a href="#/phones/{{phone.id}}" class="phone-link" aria-label="View details for {{phone.name}}">
+          <img
+            ng:src="{{phone.imageUrl}}"
+            alt="{{phone.name}} product image"
+            class="phone-image"
+            loading="lazy"
+          />
+          <h3 class="phone-name">{{phone.name}}</h3>
+        </a>
+        <p class="phone-snippet">{{phone.snippet}}</p>
+      </article>
+    </li>
+  </ul>
+
+  <!-- Empty State -->
+  <div ng:show="!isLoading && !error && phones.length === 0" class="empty-state">
+    <p>No phones found matching your search.</p>
+  </div>
+</div>

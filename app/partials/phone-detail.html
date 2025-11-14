@@ -1,113 +1,121 @@
-<img ng:src="{{mainImageUrl}}" class="phone"/>
+<div class="phone-detail-container">
+  <!-- Loading State -->
+  <div ng:show="isLoading" class="loading-state" role="status" aria-live="polite">
+    <p>Loading phone details...</p>
+  </div>
 
-<h1>{{phone.name}}</h1>
+  <!-- Error State -->
+  <div ng:show="error" class="error-state" role="alert" aria-live="assertive">
+    <p><strong>Error:</strong> {{error}}</p>
+    <a href="#/phones" class="back-link">← Back to Phone List</a>
+  </div>
 
-<p>{{phone.description}}</p>
+  <!-- Phone Details -->
+  <div ng:show="!isLoading && !error && phone">
+    <!-- Image Gallery -->
+    <div class="image-gallery" role="region" aria-label="Product images">
+      <img
+        ng:src="{{mainImageUrl}}"
+        alt="{{phone.name}} - Main product image"
+        class="phone-main-image"
+        loading="eager"
+      />
 
-<ul class="phone-thumbs">
-  <li ng:repeat="img in phone.images">
-    <img ng:src="{{img}}" ng:click="setImage(img)">
-  </li>
-</ul>
+      <nav class="phone-thumbs" aria-label="Image thumbnails">
+        <button
+          ng:repeat="img in phone.images"
+          ng:click="setImage(img)"
+          class="thumb-button"
+          aria-label="View image {{$index + 1}} of {{phone.images.length}}"
+          type="button"
+        >
+          <img
+            ng:src="{{img}}"
+            alt="{{phone.name}} thumbnail {{$index + 1}}"
+            loading="lazy"
+          />
+        </button>
+      </nav>
+    </div>
 
-<ul class="specs">
-  <li>
-    <span>Availability and Networks</span>
-    <dl>
-      <dt>Availability</dt>
-      <dd ng:repeat="availability in phone.availability">{{availability}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Battery</span>
-    <dl>
-      <dt>Type</dt>
-      <dd>{{phone.battery.type}}</dd>
-      <dt>Talk Time</dt>
-      <dd>{{phone.battery.talkTime}}</dd>
-      <dt>Standby time (max)</dt>
-      <dd>{{phone.battery.standbyTime}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Storage and Memory</span>
-    <dl>
-      <dt>RAM</dt>
-      <dd>{{phone.storage.ram}}</dd>
-      <dt>Internal Storage</dt>
-      <dd>{{phone.storage.flash}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Connectivity</span>
-    <dl>
-      <dt>Network Support</dt>
-      <dd>{{phone.connectivity.cell}}</dd>
-      <dt>WiFi</dt>
-      <dd>{{phone.connectivity.wifi}}</dd>
-      <dt>Bluetooth</dt>
-      <dd>{{phone.connectivity.bluetooth}}</dd>
-      <dt>Infrared</dt>
-      <dd>{{phone.connectivity.infrared | checkmark}}</dd>
-      <dt>GPS</dt>
-      <dd>{{phone.connectivity.gps | checkmark}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Android</span>
-    <dl>
-      <dt>OS Version</dt>
-      <dd>{{phone.android.os}}</dd>
-      <dt>UI</dt>
-      <dd>{{phone.android.ui}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Size and Weigth</span>
-    <dl>
-      <dt>Dimensions</dt>
-      <dd ng:repeat="dim in phone.sizeAndWeight.dimensions">{{dim}}</dd>
-      <dt>Weight</dt>
-      <dd>{{phone.sizeAndWeight.weight}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Display</span>
-    <dl>
-      <dt>Screen size</dt>
-      <dd>{{phone.display.screenSize}}</dd>
-      <dt>Screen resolution</dt>
-      <dd>{{phone.display.screenResolution}}</dd>
-      <dt>Touch screen</dt>
-      <dd>{{phone.display.touchScreen | checkmark}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Hardware</span>
-    <dl>
-      <dt>CPU</dt>
-      <dd>{{phone.hardware.cpu}}</dd>
-      <dt>USB</dt>
-      <dd>{{phone.hardware.usb}}</dd>
-      <dt>Audio / headphone jack</dt>
-      <dd>{{phone.hardware.audioJack}}</dd>
-      <dt>FM Radio</dt>
-      <dd>{{phone.hardware.fmRadio | checkmark}}</dd>
-      <dt>Accelerometer</dt>
-      <dd>{{phone.hardware.accelerometer | checkmark}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Camera</span>
-    <dl>
-      <dt>Primary</dt>
-      <dd>{{phone.camera.primary}}</dd>
-      <dt>Features</dt>
-      <dd>{{phone.camera.features.join(', ')}}</dd>
-    </dl>
-  </li>
-  <li>
-    <span>Additional Features</span>
-    <dd>{{phone.additionalFeatures}}</dd>
-  </li>
-</ul>
+    <!-- Phone Information -->
+    <article class="phone-info">
+      <header>
+        <h1>{{phone.name}}</h1>
+        <p class="phone-description">{{phone.description}}</p>
+      </header>
+
+      <!-- Specifications -->
+      <section class="specs" aria-labelledby="specs-heading">
+        <h2 id="specs-heading" class="visually-hidden">Technical Specifications</h2>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Availability and Networks</dt>
+          <dd ng:repeat="availability in phone.availability">{{availability}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Battery</dt>
+          <dd><strong>Type:</strong> {{phone.battery.type}}</dd>
+          <dd><strong>Talk Time:</strong> {{phone.battery.talkTime}}</dd>
+          <dd><strong>Standby time (max):</strong> {{phone.battery.standbyTime}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Storage and Memory</dt>
+          <dd><strong>RAM:</strong> {{phone.storage.ram}}</dd>
+          <dd><strong>Internal Storage:</strong> {{phone.storage.flash}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Connectivity</dt>
+          <dd><strong>Network Support:</strong> {{phone.connectivity.cell}}</dd>
+          <dd><strong>WiFi:</strong> {{phone.connectivity.wifi}}</dd>
+          <dd><strong>Bluetooth:</strong> {{phone.connectivity.bluetooth}}</dd>
+          <dd><strong>Infrared:</strong> {{phone.connectivity.infrared | checkmark}}</dd>
+          <dd><strong>GPS:</strong> {{phone.connectivity.gps | checkmark}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Android</dt>
+          <dd><strong>OS Version:</strong> {{phone.android.os}}</dd>
+          <dd><strong>UI:</strong> {{phone.android.ui}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Size and Weight</dt>
+          <dd><strong>Dimensions:</strong></dd>
+          <dd ng:repeat="dim in phone.sizeAndWeight.dimensions">{{dim}}</dd>
+          <dd><strong>Weight:</strong> {{phone.sizeAndWeight.weight}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Display</dt>
+          <dd><strong>Screen size:</strong> {{phone.display.screenSize}}</dd>
+          <dd><strong>Screen resolution:</strong> {{phone.display.screenResolution}}</dd>
+          <dd><strong>Touch screen:</strong> {{phone.display.touchScreen | checkmark}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Hardware</dt>
+          <dd><strong>CPU:</strong> {{phone.hardware.cpu}}</dd>
+          <dd><strong>USB:</strong> {{phone.hardware.usb}}</dd>
+          <dd><strong>Audio / headphone jack:</strong> {{phone.hardware.audioJack}}</dd>
+          <dd><strong>FM Radio:</strong> {{phone.hardware.fmRadio | checkmark}}</dd>
+          <dd><strong>Accelerometer:</strong> {{phone.hardware.accelerometer | checkmark}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Camera</dt>
+          <dd><strong>Primary:</strong> {{phone.camera.primary}}</dd>
+          <dd><strong>Features:</strong> {{phone.camera.features.join(', ')}}</dd>
+        </dl>
+
+        <dl class="spec-section">
+          <dt class="spec-heading">Additional Features</dt>
+          <dd>{{phone.additionalFeatures}}</dd>
+        </dl>
+      </section>
+    </article>
+  </div>
+</div>
